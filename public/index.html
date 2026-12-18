@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Personal Profile</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <script>
+    // Apply the saved theme before paint. Storage may be unavailable in private contexts.
+    try {
+      const saved = localStorage.getItem('profile-theme');
+      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved :
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <aside id="launch-notice" class="launch-notice" role="alert" hidden>
+    <strong>Start the profile server to use chat.</strong>
+    Run <code>npm start</code> in the <code>profile-card</code> folder, then open
+    <a href="http://localhost:3000">http://localhost:3000</a>.
+  </aside>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> Profile<span class="brand-accent"> / </span>Space</div>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 15.4A9 9 0 0 1 8.6 4 9 9 0 1 0 20 15.4Z"/></svg>
+    </button>
+  </header>
+  <main class="stage">
+    <article class="profile-card" aria-labelledby="profile-name">
+      <div class="cover" aria-hidden="true">
+        <div class="cover-orbit orbit-one"></div><div class="cover-orbit orbit-two"></div>
+        <span class="cover-label">PERSONAL PROFILE</span>
+      </div>
+      <div class="card-body">
+        <div class="identity">
+          <div class="avatar" id="avatar" aria-hidden="true"></div>
+          <div class="identity-text">
+            <p class="eyebrow">HELLO, I’M</p>
+            <h1 id="profile-name">Loading profile…</h1>
+            <p id="role" class="role"></p>
+          </div>
+        </div>
+        <p class="tagline" id="tagline"></p>
+        <p class="bio" id="bio"></p>
+        <p class="location" id="location"></p>
+        <section class="skills-section" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical skills</h2>
+          <div class="skills" id="skills"></div>
+        </section>
+        <details class="projects-section">
+          <summary>Projects <span id="project-count"></span></summary>
+          <div id="project-list" class="project-list"></div>
+        </details>
+        <footer class="card-footer">
+          <span class="connect-label">Connect with me</span>
+          <nav class="socials" id="socials" aria-label="Social links"></nav>
+        </footer>
+        <p id="contact-note" class="contact-note" hidden>Contact links are not configured yet.</p>
+        <div class="profile-actions" role="group" aria-label="Profile actions">
+          <button id="copy-email" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+            Copy email
+          </button>
+          <button id="download-vcard" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
+            Download vCard
+          </button>
+          <a href="./VariableResume.pdf" target="_blank" rel="noopener" aria-label="View resume (PDF, opens in a new tab)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7m-7 4h7"/></svg>
+            View resume
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <div id="profile-toast" class="profile-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <button id="chat-launcher" class="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 10h8m-8 4h5"/></svg>
+    <span>Ask My AI Twin</span>
+  </button>
+  <section id="chat-panel" class="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>
+    <header class="chat-header">
+      <div><h2 id="chat-title">Ask My AI Twin</h2><p id="mode-notice" role="status" hidden>Running in demo mode</p></div>
+      <div class="chat-actions">
+        <button id="clear-chat" type="button" aria-label="Clear chat" title="Clear chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 10v7m4-7v7"/></svg>
+        </button>
+        <button id="close-chat" type="button" aria-label="Close chat" title="Close chat">×</button>
+      </div>
+    </header>
+    <div class="messages" id="messages" role="log" tabindex="0" aria-label="Chat messages" aria-live="polite" aria-relevant="additions text"></div>
+    <div class="suggestions" id="suggestions" role="group" aria-label="Suggested questions">
+      <button type="button">Tell me about Sentinel</button>
+      <button type="button">What did you build at your AI internship?</button>
+      <button type="button">Which AI tools do you use?</button>
+      <button type="button">Are you open to remote internships?</button>
+    </div>
+    <form id="chat-form" class="chat-form">
+      <label class="sr-only" for="chat-input">Your question</label>
+      <textarea id="chat-input" maxlength="300" rows="2" placeholder="Ask me a question…" required></textarea>
+      <button type="submit" id="send">Send</button>
+    </form>
+  </section>
+  <script>
+    // Browsers restrict ES modules and API requests when opened from file://.
+    if (location.protocol === 'file:') {
+      document.getElementById('launch-notice').hidden = false;
+      document.getElementById('chat-launcher').disabled = true;
+      document.getElementById('chat-launcher').title = 'Start the profile server to use chat';
+    } else {
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.src = './app.js';
+      document.head.append(script);
+    }
+  </script>
+</body>
+</html>

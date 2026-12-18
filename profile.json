@@ -1,0 +1,98 @@
+{
+  "name": "Anish Neelkanth Sonar",
+  "role": "AI/ML Engineer & Full-Stack Developer (aspiring, final-year student)",
+  "tagline": "Building practical AI products with LLMs, RAG and scalable backends",
+  "bio": "I’m a final-year Computer Engineering student pursuing AI/ML and full-stack development.\nI’ve built LLM-powered workflows and AI agents during my MSOT internship.",
+  "location": "Pune, India (open to relocate after graduation)",
+  "featuredSkills": [
+    { "name": "Python", "level": 90 },
+    { "name": "Generative AI & RAG", "level": 85 },
+    { "name": "FastAPI", "level": 85 }
+  ],
+  "additionalSkills": {
+    "Languages": ["JavaScript", "TypeScript"],
+    "AI/ML": ["Machine Learning", "Deep Learning", "NLP", "LLMs", "RAG", "Embeddings", "Vector Search", "AI Agents", "Workflow Automation"],
+    "Frameworks/Libraries": ["React.js", "LangChain", "Scikit-learn", "TensorFlow", "Pandas", "Pydantic"],
+    "Databases": ["PostgreSQL", "Pinecone", "ChromaDB", "SQLite", "MongoDB", "Supabase"],
+    "Tools": ["Git/GitHub", "GitHub Actions", "Postman", "n8n", "Jupyter Notebook"]
+  },
+  "experience": [
+    {
+      "role": "AI Engineering Internship",
+      "organization": "MSOT",
+      "period": "Jan 2026 - Feb 2026",
+      "details": [
+        "Built LLM-powered workflow automation with n8n.",
+        "Developed AI agent pipelines integrating OpenAI, Gmail, Google Calendar and PostgreSQL.",
+        "Created a frontend dashboard to manage and monitor workflows.",
+        "Built an AI doctor’s appointment scheduler using Pinecone vector search, with conflict detection and automated reminders via Google Calendar and Gmail."
+      ]
+    },
+    {
+      "role": "Data Analytics Internship",
+      "organization": "AICTE & VOIS",
+      "period": "Jun 2024 - Jul 2024",
+      "details": [
+        "Performed data cleaning, modelling, analysis and visualization in Power BI and Tableau.",
+        "Explored 10+ datasets and completed a capstone on weather and sales trend dashboards."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Sentinel",
+      "subtitle": "Real-Time Fraud Decision Engine",
+      "stack": ["Python", "FastAPI", "SQLAlchemy", "SQLite", "Scikit-learn"],
+      "description": "Classifies transactions as ALLOW, VERIFY or BLOCK using 60% rule-based logic and 40% Isolation Forest anomaly detection. Uses amount, location, time and velocity. Generates human-readable reason codes, OTP step-up verification with a 2-minute expiry, idempotent endpoints and auto-escalation on failed or expired verification."
+    },
+    {
+      "name": "ARGO-AI",
+      "subtitle": "AI-Powered Ocean Data Exploration Platform",
+      "stack": ["Python", "LangChain", "ChromaDB", "RAG", "Pydantic", "NOAA ERDDAP"],
+      "description": "A natural-language chatbot over ARGO float data that returns answers, charts and maps, plus an interactive 3D globe. Evaluated on 70+ manually written test queries to improve intent routing and data handling."
+    },
+    {
+      "name": "Customer Churn Prediction",
+      "stack": ["Python", "Pandas", "Scikit-learn", "PCA"],
+      "description": "Achieved approximately 91% accuracy and ROC-AUC 0.93. PCA cut features by 45% while keeping 95% variance."
+    },
+    {
+      "name": "AI Career Compass",
+      "status": "In progress",
+      "stack": ["React", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "SQLAlchemy", "Neon PostgreSQL", "Groq API"],
+      "description": "In progress, with resume parsing, ATS-style evaluation against job descriptions, job matching and an AI career chatbot."
+    }
+  ],
+  "education": {
+    "degree": "B.E. Computer Engineering",
+    "college": "Sinhgad College of Engineering, Pune",
+    "university": "Savitribai Phule Pune University",
+    "cgpa": "8.88/10",
+    "graduation": "May 2027",
+    "coursework": ["DSA", "OOP", "DBMS", "Machine Learning"]
+  },
+  "achievements": [
+    "Runner-up in a hackathon for an end-to-end AI solution built under time constraints.",
+    "Top 5 finalist in another hackathon.",
+    "Selected twice for the internal college round of Smart India Hackathon in two different years."
+  ],
+  "certifications": [
+    "DeepLearning.AI Machine Learning Specialization",
+    "DeepLearning.AI Deep Learning Specialization",
+    "Oracle University AI Foundations",
+    "Oracle University Data Foundations"
+  ],
+  "devApproach": "I use Claude Code, Codex and Antigravity for understanding codebases, debugging, architecture review and repetitive tasks. I review, test and fix AI-generated code rather than accepting it blindly. I’m interested in agentic AI.",
+  "availability": "I’m seeking AI/ML Engineering, Generative AI, Backend and Full-Stack roles. I’m open to remote internships until graduation and willing to relocate after graduation.",
+  "interests": ["Reading", "Badminton", "European football", "Startup and tech events", "Gym", "Experimenting with new AI tools"],
+  "links": {
+    "GitHub": "https://github.com/TODO-username",
+    "LinkedIn": "https://www.linkedin.com/in/TODO-username",
+    "Email": "mailto:TODO-email"
+  },
+  "_linkTodos": {
+    "GitHub": "TODO: Replace with your GitHub profile URL.",
+    "LinkedIn": "TODO: Replace with your LinkedIn profile URL.",
+    "Email": "TODO: Replace with mailto: followed by your email address."
+  }
+}
